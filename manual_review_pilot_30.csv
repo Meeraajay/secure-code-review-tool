@@ -1,0 +1,108 @@
+﻿sample_id,scanner,rule_id,title,severity,confidence,risk_score,risk_level,file_path,line_number,message,code,manual_label,reviewer_notes
+1,Bandit,B113,request_without_timeout,MEDIUM,LOW,53.33,MEDIUM,tests/test_requests.py,799,Call to requests without timeout,"798 
+799             r = requests.get(url, auth=auth)
+800             assert r.status_code == 401
+",,
+2,Bandit,B101,assert_used,LOW,HIGH,60.0,MEDIUM,tests/test_requests.py,216,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.,"215         r = requests.get(httpbin(""redirect"", ""1""))
+216         assert r.status_code == 200
+217         assert r.history[0].status_code == 302
+",,
+3,Bandit,B101,assert_used,LOW,HIGH,60.0,MEDIUM,tests/test_structures.py,74,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.,"73     def test_getitem(self, key, value):
+74         assert self.lookup_dict[key] == value
+75 
+",,
+4,Semgrep,python.lang.security.audit.insecure-transport.requests.request-with-http.request-with-http,python.lang.security.audit.insecure-transport.requests.request-with-http.request-with-http,LOW,MEDIUM,46.67,LOW,tests/test_requests.py,180,"Detected a request using 'http://'. This request will be unencrypted, and attackers could listen into traffic on the network and be able to obtain sensitive information. Use 'https://' instead.",requires login,,
+5,Bandit,B301,blacklist,MEDIUM,HIGH,80.0,HIGH,tests/test_requests.py,1593,"Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue.","1592         # Verify PreparedRequest can be pickled
+1593         r = pickle.loads(pickle.dumps(p))
+1594         assert r.url == p.url
+",,
+6,Bandit,B101,assert_used,LOW,HIGH,60.0,MEDIUM,tests/test_requests.py,234,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.,"233         )
+234         assert r.status_code == 200
+235         assert r.history[0].status_code == 307
+",,
+7,Bandit,B101,assert_used,LOW,HIGH,60.0,MEDIUM,tests/test_requests.py,2393,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.,"2392         assert cid.get(""spam"") == ""blueval""
+2393         assert cid.get(""SPAM"") == ""blueval""
+2394         assert cid.get(""sPam"") == ""blueval""
+",,
+8,Semgrep,python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1,python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1,MEDIUM,MEDIUM,66.67,MEDIUM,src/requests/auth.py,237,Detected SHA1 hash algorithm which is considered insecure. SHA1 is not collision resistant and is therefore not suitable as a cryptographic signature. Use SHA256 or SHA3 instead.,requires login,,
+9,Bandit,B113,request_without_timeout,MEDIUM,LOW,53.33,MEDIUM,tests/test_requests.py,2917,Call to requests without timeout,"2916         r3 = requests.codes.get(""UNORDERED"")
+2917         r4 = requests.codes.get(""unordered"")
+2918         r5 = requests.codes.get(""UNORDERED_COLLECTION"")
+",,
+10,Bandit,B101,assert_used,LOW,HIGH,60.0,MEDIUM,tests/test_utils.py,822,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.,"821 def test_unicode_is_ascii(value, expected):
+822     assert unicode_is_ascii(value) is expected
+823 
+",,
+11,Bandit,B301,blacklist,MEDIUM,HIGH,80.0,HIGH,tests/test_requests.py,1554,"Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue.","1553         # the original request.
+1554         pr = pickle.loads(pickle.dumps(r))
+1555         assert r.request.url == pr.request.url
+",,
+12,Bandit,B113,request_without_timeout,MEDIUM,LOW,53.33,MEDIUM,tests/test_lowlevel.py,123,Call to requests without timeout,"122         with pytest.raises(requests.exceptions.InvalidHeader):
+123             requests.get(url)
+124         close_server.set()
+",,
+13,Bandit,B113,request_without_timeout,MEDIUM,LOW,53.33,MEDIUM,tests/test_requests.py,829,Call to requests without timeout,"828 
+829         post4 = requests.post(url, data='[{""some"": ""json""}]')
+830         assert post4.status_code == 200
+",,
+14,Bandit,B301,blacklist,MEDIUM,HIGH,80.0,HIGH,tests/test_requests.py,1578,"Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue.","1577         # Verify PreparedRequest can be pickled and unpickled
+1578         r = pickle.loads(pickle.dumps(p))
+1579         assert r.url == p.url
+",,
+15,Bandit,B301,blacklist,MEDIUM,HIGH,80.0,HIGH,tests/test_requests.py,1562,"Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue.","1561         # Verify PreparedRequest can be pickled and unpickled
+1562         r = pickle.loads(pickle.dumps(p))
+1563         assert r.url == p.url
+",,
+16,Bandit,B113,request_without_timeout,MEDIUM,LOW,53.33,MEDIUM,tests/test_testserver.py,58,Call to requests without timeout,"57         with Server.basic_response_server() as (host, port):
+58             r = requests.get(f""http://{host}:{port}"")
+59             assert r.status_code == 200
+",,
+17,Semgrep,python.lang.security.audit.insecure-transport.requests.request-with-http.request-with-http,python.lang.security.audit.insecure-transport.requests.request-with-http.request-with-http,LOW,MEDIUM,46.67,LOW,tests/test_testserver.py,49,"Detected a request using 'http://'. This request will be unencrypted, and attackers could listen into traffic on the network and be able to obtain sensitive information. Use 'https://' instead.",requires login,,
+18,Bandit,B101,assert_used,LOW,HIGH,60.0,MEDIUM,tests/test_requests.py,743,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.,"742             r = requests.get(url)
+743             assert r.status_code == 200
+744         finally:
+",,
+19,Bandit,B301,blacklist,MEDIUM,HIGH,80.0,HIGH,tests/test_requests.py,1623,"Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue.","1622 
+1623         s = pickle.loads(pickle.dumps(s))
+1624         s.proxies = getproxies()
+",,
+20,Bandit,B301,blacklist,MEDIUM,HIGH,80.0,HIGH,tests/test_requests.py,1550,"Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue.","1549         # verify we can pickle the original request
+1550         assert pickle.loads(pickle.dumps(r.request))
+1551 
+",,
+21,Semgrep,python.lang.security.audit.insecure-transport.requests.request-with-http.request-with-http,python.lang.security.audit.insecure-transport.requests.request-with-http.request-with-http,LOW,MEDIUM,46.67,LOW,tests/test_lowlevel.py,123,"Detected a request using 'http://'. This request will be unencrypted, and attackers could listen into traffic on the network and be able to obtain sensitive information. Use 'https://' instead.",requires login,,
+22,Bandit,B101,assert_used,LOW,HIGH,60.0,MEDIUM,tests/test_requests.py,182,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.,"181         ).prepare()
+182         assert request.url == ""http://example.com/?test=foo""
+183 
+",,
+23,Bandit,B101,assert_used,LOW,HIGH,60.0,MEDIUM,tests/test_requests.py,309,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.,"308         assert r.status_code == 200
+309         assert r.request.method == ""GET""
+310         assert r.history[0].status_code == 303
+",,
+24,Semgrep,python.lang.security.audit.insecure-transport.requests.request-with-http.request-with-http,python.lang.security.audit.insecure-transport.requests.request-with-http.request-with-http,LOW,MEDIUM,46.67,LOW,tests/test_requests.py,2074,"Detected a request using 'http://'. This request will be unencrypted, and attackers could listen into traffic on the network and be able to obtain sensitive information. Use 'https://' instead.",requires login,,
+25,Bandit,B101,assert_used,LOW,HIGH,60.0,MEDIUM,tests/test_requests.py,763,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.,"762             r = s.get(url)
+763             assert r.status_code == 200
+764 
+",,
+26,Bandit,B101,assert_used,LOW,HIGH,60.0,MEDIUM,tests/test_requests.py,2737,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.,"2736     for attr in (""method"", ""url"", ""headers"", ""_cookies"", ""body"", ""hooks""):
+2737         assert getattr(p, attr) == getattr(copy, attr)
+2738 
+",,
+27,Bandit,B101,assert_used,LOW,HIGH,60.0,MEDIUM,tests/test_lowlevel.py,77,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.,"76     expected_header = b""Host: %s\r\n"" % custom_host.encode(""utf-8"")
+77     assert expected_header in r.content
+78     assert r.content.count(b""Host: "") == 1
+",,
+28,Bandit,B101,assert_used,LOW,HIGH,60.0,MEDIUM,tests/test_requests.py,1952,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.,"1951         s = requests.Session()
+1952         assert not s.should_strip_auth(
+1953             ""http://example.com/foo"", ""https://example.com/bar""
+1954         )
+1955         assert not s.should_strip_auth(
+",,
+29,Bandit,B101,assert_used,LOW,HIGH,60.0,MEDIUM,tests/test_lowlevel.py,95,Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.,"94     expected_header = b""Host: %s\r\n"" % expected_host.encode(""utf-8"")
+95     assert expected_header in r.content
+96     assert r.content.count(b""Host: "") == 1
+",,
+30,Bandit,B301,blacklist,MEDIUM,HIGH,80.0,HIGH,tests/test_requests.py,3093,"Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue.","3092     )
+3093     deserialized_error = pickle.loads(pickle.dumps(json_decode_error))
+3094     assert repr(json_decode_error) == repr(deserialized_error)
+",,
